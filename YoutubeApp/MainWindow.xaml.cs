@@ -29,7 +29,6 @@ namespace YoutubeApp
             navigation.SetFrame(frame);
             ViewModel viewModel = new ViewModel(navigation);
             DataContext = viewModel;
-
         }
     }
 }

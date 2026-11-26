@@ -23,11 +23,10 @@ using static YoutubeApp.Contracts.MainContract;
 namespace YoutubeApp
 {
     [AddINotifyPropertyChangedInterface]
-    public class ViewModel : IMainView
+    public class ViewModel : IMainView, INavigationAware
     {
         public IMainPresenter presenter { get; set; }
-        public string _searchKeyword;
-        public bool IsSearchKeyWordExist { get; set; }
+        public SearchPagage searchPagage = new SearchPagage("");
         public ICommand searchCommand { get; set; }
         private INavigationService navigation;
 
@@ -37,7 +36,6 @@ namespace YoutubeApp
         {
             this.navigation = navigation;
             Init();
-            //
         }
 
         private async Task Init()
@@ -47,10 +45,10 @@ namespace YoutubeApp
                 presenter = new MainPresenter(this);
                 searchCommand = new RelayCommand(async () =>
                 {
-
+                    navigation.Navigate("ShowResultPage", searchPagage);
                 });
                 await presenter.GetMyAccountInfo();
-                navigation.Navigate("ShowResultPage");
+                navigation.Navigate("ShowResultPage", searchPagage);
             }
             catch (Exception ex)
             {
@@ -59,17 +57,21 @@ namespace YoutubeApp
         }
         public string SearchKeyWord
         {
-            get => _searchKeyword;
+            get => searchPagage.keyWord;
             set
             {
-                _searchKeyword = value;
-                IsSearchKeyWordExist = !string.IsNullOrWhiteSpace(value);
+                searchPagage.keyWord = value;
             }
         }
 
         public void MyAccountResponse(ChannelsModel.Item myAccount)
         {
             this.myAccount = myAccount;
+        }
+
+        void INavigationAware.OnNavigated(SearchPagage data)
+        {
+
         }
     }
 }

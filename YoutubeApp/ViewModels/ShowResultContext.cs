@@ -17,7 +17,7 @@ using static YoutubeApp.Contracts.VideoSearchContract;
 namespace YoutubeApp.ViewModels
 {
     [AddINotifyPropertyChangedInterface]
-    internal class ShowResultContext : IVedioSearchView
+    internal class ShowResultContext : IVedioSearchView, INavigationAware
     {
         public ObservableCollection<SubscriptionList.Item> myFavorites { get; set; } = new ObservableCollection<SubscriptionList.Item>();
         IVideoSearchPresenter presenter { get; set; }
@@ -140,6 +140,11 @@ namespace YoutubeApp.ViewModels
                 .Take(ItemCountsInOnePage);
 
             CurrentShownItems = new ObservableCollection<object>(pagedItems);
+        }
+
+        public void OnNavigated(SearchPagage data)
+        {
+            SearchKeyWord = data.keyWord;
         }
     }
 }

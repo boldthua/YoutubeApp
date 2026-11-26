@@ -66,7 +66,6 @@ namespace YoutubeApp.Components.PaginationControl
         public void Init(int totalResults)
         {
             TotalPages = totalResults < 1 ? 1 : totalResults;
-            GoToPage(1);
         }
 
         public void GoToPage(int pageToGo)

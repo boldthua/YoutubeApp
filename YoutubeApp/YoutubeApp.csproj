@@ -119,6 +119,7 @@
     <Compile Include="Models\PlayListItem.cs" />
     <Compile Include="Models\PlaylistListResponse.cs" />
     <Compile Include="Models\SearchFilter.cs" />
+    <Compile Include="Models\SearchPagage.cs" />
     <Compile Include="Models\SelectedOption.cs" />
     <Compile Include="Models\YoutubeChannel.cs" />
     <Compile Include="Models\YouTubeVideoMapSource.cs" />
@@ -130,6 +131,7 @@
       <DependentUpon>ShowResultPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Presenters\MainPresenter.cs" />
+    <Compile Include="Utilities\INavigationAware.cs" />
     <Compile Include="Utilities\INavigationService.cs" />
     <Compile Include="Utilities\NavigationService.cs" />
     <Compile Include="Utilities\RelayCommand.cs" />
