@@ -14,7 +14,7 @@ namespace YoutubeApp.Utilities
     {
 
         Frame Frame = new Frame();
-        public void Navigate(string pageName, SearchPagage pagage = null)
+        public void Navigate(string pageName, object data = null)
         {
             Page page = null;
             switch (pageName)
@@ -27,7 +27,7 @@ namespace YoutubeApp.Utilities
 
             if (page.DataContext is INavigationAware aware)
             {
-                aware.OnNavigated(pagage);
+                aware.OnNavigated(data);
             }
 
             Frame.Navigate(page);
@@ -40,3 +40,4 @@ namespace YoutubeApp.Utilities
         }
     }
 }
+

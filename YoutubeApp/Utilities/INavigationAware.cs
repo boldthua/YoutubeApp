@@ -9,6 +9,6 @@ namespace YoutubeApp.Utilities
 {
     internal interface INavigationAware
     {
-        void OnNavigated(SearchPagage data);
+        void OnNavigated(object data);
     }
 }

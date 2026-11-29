@@ -26,7 +26,7 @@ namespace YoutubeApp
     public class ViewModel : IMainView, INavigationAware
     {
         public IMainPresenter presenter { get; set; }
-        public SearchPagage searchPagage = new SearchPagage("");
+        public SearchPackage searchPagage = new SearchPackage("");
         public ICommand searchCommand { get; set; }
         private INavigationService navigation;
 
@@ -69,7 +69,7 @@ namespace YoutubeApp
             this.myAccount = myAccount;
         }
 
-        void INavigationAware.OnNavigated(SearchPagage data)
+        void INavigationAware.OnNavigated(object data)
         {
 
         }

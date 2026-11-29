@@ -21,7 +21,7 @@ namespace YoutubeApp.ViewModels
     {
         public ObservableCollection<SubscriptionList.Item> myFavorites { get; set; } = new ObservableCollection<SubscriptionList.Item>();
         IVideoSearchPresenter presenter { get; set; }
-        public string _searchKeyword; // 需要DP
+        public string _searchKeyword;
         public string nextPageToken { get; set; }
         public int TotalCount { get; set; }
         public Dictionary<string, string> parm { get; set; }
@@ -35,9 +35,9 @@ namespace YoutubeApp.ViewModels
         [DependsOn(nameof(CurrentShownItems))]
         public bool IsResultExist => CurrentShownItems.Any();
         public ICommand moreSubscribCommand { get; set; }
-        public ICommand searchCommand { get; set; }
         public ICommand searchFilterCommand { get; set; }
         public ICommand GoToPageCommand { get; set; }
+        public ICommand PlayVideoCommand {  get; set; }
 
         public string PageText { get; set; }
         public int ItemCountsInOnePage = 2;
@@ -48,12 +48,11 @@ namespace YoutubeApp.ViewModels
             presenter.GetSubscriptionLists();
             moreSubscribCommand = new RelayCommand(GetMoreSubcrib);
             searchFilterCommand = new RelayCommand<Dictionary<string, string>>(SearchFilter);
-            searchCommand = new RelayCommand(async () =>
-            {
-                parm = new Dictionary<string, string>();
-                await presenter.StartSearch(_searchKeyword);
-            });
             GoToPageCommand = new RelayCommand<int>(GoToPage);
+            PlayVideoCommand = new RelayCommand<string>((videoID) =>
+            {
+                service.Navigate("PlayVideoPage", videoID);
+            });
         }
 
 
@@ -142,9 +141,17 @@ namespace YoutubeApp.ViewModels
             CurrentShownItems = new ObservableCollection<object>(pagedItems);
         }
 
-        public void OnNavigated(SearchPagage data)
+        public async void OnNavigated(object data)
         {
-            SearchKeyWord = data.keyWord;
+            var searchPackage = data as SearchPackage;
+            SearchKeyWord = searchPackage.keyWord;
+            if (!String.IsNullOrEmpty(SearchKeyWord))
+            {
+                parm = new Dictionary<string, string>();
+                await presenter.StartSearch(_searchKeyword);
+            }
         }
     }
 }
+// searchfilter的x 要關閉
+// 一開始沒頁數按鈕

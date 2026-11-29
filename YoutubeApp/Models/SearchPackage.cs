@@ -8,11 +8,11 @@ using System.Threading.Tasks;
 namespace YoutubeApp.Models
 {
     [AddINotifyPropertyChangedInterface]
-    public class SearchPagage
+    public class SearchPackage
     {
         public string keyWord { get; set; }
 
-        public SearchPagage(string keyWord)
+        public SearchPackage(string keyWord)
         {
             this.keyWord = keyWord;
         }

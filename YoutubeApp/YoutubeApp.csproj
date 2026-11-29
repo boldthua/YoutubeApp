@@ -94,8 +94,9 @@
     <Reference Include="WindowsBase" />
     <Reference Include="PresentationCore" />
     <Reference Include="PresentationFramework" />
-    <Reference Include="YoutubeAPI">
-      <HintPath>..\..\YoutubeAPI\YoutubeAPI\bin\Debug\YoutubeAPI.dll</HintPath>
+    <Reference Include="YoutubeAPI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\source\repos\YoutubeAPI\YoutubeAPI\bin\Debug\YoutubeAPI.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
@@ -112,6 +113,7 @@
     </Compile>
     <Compile Include="Components\SearchFilterControl\SearchFilterContext.cs" />
     <Compile Include="Contracts\MainContract.cs" />
+    <Compile Include="Contracts\PlayVideoContract.cs" />
     <Compile Include="Converters\DurationConverter.cs" />
     <Compile Include="Models\ChannelListResponse.cs" />
     <Compile Include="Models\ChannelModelItem.cs" />
@@ -119,7 +121,7 @@
     <Compile Include="Models\PlayListItem.cs" />
     <Compile Include="Models\PlaylistListResponse.cs" />
     <Compile Include="Models\SearchFilter.cs" />
-    <Compile Include="Models\SearchPagage.cs" />
+    <Compile Include="Models\SearchPackage.cs" />
     <Compile Include="Models\SelectedOption.cs" />
     <Compile Include="Models\YoutubeChannel.cs" />
     <Compile Include="Models\YouTubeVideoMapSource.cs" />
