@@ -416,7 +416,8 @@
                     VerticalAlignment="Center"
                     Background="Transparent"
                     BorderThickness="0"
-                    Cursor="Hand">
+                    Cursor="Hand"
+                    Command="{Binding OpenPopupCommand}">
 
                     <ToggleButton.Content>
                         <StackPanel Margin="12,0" Orientation="Horizontal">
@@ -485,7 +486,7 @@
 
                 <Popup
                     AllowsTransparency="True"
-                    IsOpen="{Binding IsChecked, ElementName=searchFilterButton, Mode=TwoWay}"
+                    IsOpen="{Binding IsSearchFilterOpen}"
                     Placement="Center"
                     PlacementTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
                     StaysOpen="False">

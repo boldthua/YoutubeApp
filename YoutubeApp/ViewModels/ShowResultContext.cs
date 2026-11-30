@@ -29,15 +29,18 @@ namespace YoutubeApp.ViewModels
         public List<object> AllSearchResultItems { get; set; } = new List<object>();
         public ObservableCollection<object> CurrentShownItems { get; set; } = new ObservableCollection<object>();
 
+        public bool IsFilterButtonChecked { get; set; } = false;
 
         public bool IsMoreSubscrib { get; set; } = false;
         public bool IsSearchKeyWordExist { get; set; }
         [DependsOn(nameof(CurrentShownItems))]
         public bool IsResultExist => CurrentShownItems.Any();
+        public bool IsSearchFilterOpen { get; set; } = false;
         public ICommand moreSubscribCommand { get; set; }
         public ICommand searchFilterCommand { get; set; }
         public ICommand GoToPageCommand { get; set; }
         public ICommand PlayVideoCommand {  get; set; }
+        public ICommand OpenPopupCommand { get; set; }
 
         public string PageText { get; set; }
         public int ItemCountsInOnePage = 2;
@@ -53,6 +56,11 @@ namespace YoutubeApp.ViewModels
             {
                 service.Navigate("PlayVideoPage", videoID);
             });
+            OpenPopupCommand = new RelayCommand(() =>
+            {
+                IsSearchFilterOpen = true;
+            }); 
+
         }
 
 
@@ -67,6 +75,7 @@ namespace YoutubeApp.ViewModels
             // 直接取第一頁的數量顯示
             CurrentShownItems = new ObservableCollection<object>(
                 AllSearchResultItems.Take(ItemCountsInOnePage));
+            GoToPage(1);
         }
 
         public string SearchKeyWord
@@ -120,10 +129,15 @@ namespace YoutubeApp.ViewModels
             SetSearchResult(mappedPlaylists);
         }
 
-        public void SearchFilter(Dictionary<string, string> parm)
+        public void SearchFilter(Dictionary<string, string> parm = null)
         {
-            this.parm = parm;
-            presenter.StartSearch(_searchKeyword, parm);
+            if(parm != null)
+            {
+                this.parm = parm;
+                presenter.StartSearch(_searchKeyword, parm);
+            };
+            
+            IsSearchFilterOpen = false;
         }
 
         public void GoToPage(int pageToGo)

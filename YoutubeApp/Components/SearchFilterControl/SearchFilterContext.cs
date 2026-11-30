@@ -34,7 +34,8 @@ namespace YoutubeApp.Components.SearchFilterControl
             });
             CloseWindowCommand = new RelayCommand(()=>
             {
-                OnRequestClose?.Invoke();
+                searchFilter = new Models.SearchFilter();
+                this.SearchCommand?.Execute(null);
             });
         }
 
@@ -92,7 +93,6 @@ namespace YoutubeApp.Components.SearchFilterControl
             //await presenter.StartSearch((_searchKeyword), parm);
 
             this.SearchCommand?.Execute(parm);
-            OnRequestClose?.Invoke();
         }
 
         public string DateConverter(string periodText)
