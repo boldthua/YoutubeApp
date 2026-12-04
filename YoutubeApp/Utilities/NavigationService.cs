@@ -22,7 +22,7 @@ namespace YoutubeApp.Utilities
                 case "ShowResultPage":
                     page = new ShowResultPage(this); break;
                 case "PlayVideoPage":
-                    page = new PlayVideoPage(this); break;
+                    page = new VideoDetailPage(this); break;
             }
 
             if (page.DataContext is INavigationAware aware)

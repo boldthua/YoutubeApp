@@ -1,4 +1,5 @@
 ﻿using System;
+using PropertyChanged;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,15 +8,17 @@ using YoutubeAPI;
 using YoutubeAPI.Models;
 using YoutubeApp.Models;
 using YoutubeApp.Utilities;
-using static YoutubeApp.Contracts.PlayVideoContract;
+using static YoutubeApp.Contracts.VideoDetailContract;
 using static YoutubeApp.Contracts.VideoSearchContract;
 
 namespace YoutubeApp.ViewModels
 {
-    internal class PlayVideoContext : IPlayVideoView, INavigationAware
+    [AddINotifyPropertyChangedInterface]
+    internal class VideoDetailContext : IVideoDetailView, INavigationAware
     {
-        IPlayVideoPresenter presenter;
-        public PlayVideoContext()
+        IVideoDetailPresenter presenter;
+        public string VideoId { get; set; }
+        public VideoDetailContext(INavigationService service)
         {
 
         }
@@ -23,7 +26,7 @@ namespace YoutubeApp.ViewModels
 
         public void OnNavigated(object data)
         {
-            string VideoID = data as string;
+            VideoId = data as string;
 
         }
 

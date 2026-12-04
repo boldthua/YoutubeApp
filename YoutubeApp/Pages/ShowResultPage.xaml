@@ -42,7 +42,7 @@
                     VerticalAlignment="Top"
                     Cursor="Hand"
                     Command="{Binding DataContext.PlayVideoCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                    CommandParameter="{Binding YouTubeVideoViewModel.VideoId}"
+                    CommandParameter="{Binding VideoId}"
                     UseLayoutRounding="True">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">

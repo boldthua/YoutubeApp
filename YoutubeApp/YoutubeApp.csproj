@@ -113,7 +113,7 @@
     </Compile>
     <Compile Include="Components\SearchFilterControl\SearchFilterContext.cs" />
     <Compile Include="Contracts\MainContract.cs" />
-    <Compile Include="Contracts\PlayVideoContract.cs" />
+    <Compile Include="Contracts\VideoDetailContract.cs" />
     <Compile Include="Converters\DurationConverter.cs" />
     <Compile Include="Models\ChannelListResponse.cs" />
     <Compile Include="Models\ChannelModelItem.cs" />
@@ -126,18 +126,19 @@
     <Compile Include="Models\YoutubeChannel.cs" />
     <Compile Include="Models\YouTubeVideoMapSource.cs" />
     <Compile Include="Models\YoutubeVideoViewModel.cs" />
-    <Compile Include="Pages\PlayVideoPage.xaml.cs">
-      <DependentUpon>PlayVideoPage.xaml</DependentUpon>
+    <Compile Include="Pages\VideoDetailPage.xaml.cs">
+      <DependentUpon>VideoDetailPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\ShowResultPage.xaml.cs">
       <DependentUpon>ShowResultPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Presenters\MainPresenter.cs" />
+    <Compile Include="Presenters\VideoDetailPresenter.cs" />
     <Compile Include="Utilities\INavigationAware.cs" />
     <Compile Include="Utilities\INavigationService.cs" />
     <Compile Include="Utilities\NavigationService.cs" />
     <Compile Include="Utilities\RelayCommand.cs" />
-    <Compile Include="ViewModels\PlayVideoContext.cs" />
+    <Compile Include="ViewModels\VideoDetailContext.cs" />
     <Compile Include="ViewModels\ShowResultContext.cs" />
     <Compile Include="ViewModels\ViewModel.cs" />
     <Page Include="Components\PaginationControl\Pagination.xaml">
@@ -162,7 +163,7 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Pages\PlayVideoPage.xaml">
+    <Page Include="Pages\VideoDetailPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

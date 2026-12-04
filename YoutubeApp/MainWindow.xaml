@@ -169,7 +169,7 @@
 
             </Border>
         </Popup>
-        <Frame Name="frame" Grid.Row="1"></Frame>
+        <Frame Name="frame" Grid.Row="1" />
 
     </Grid>
 </Window>
