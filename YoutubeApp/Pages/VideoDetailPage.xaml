@@ -6,6 +6,7 @@
     xmlns:local="clr-namespace:YoutubeApp.Pages"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:cv="clr-namespace:YoutubeApp.Converters"
+    xmlns:playListControl="clr-namespace:YoutubeApp.Components.PlayListControl"
     Title="VideoDetailPage"
     d:DesignHeight="450"
     d:DesignWidth="800"
@@ -31,76 +32,294 @@
             </Grid.RowDefinitions>
             <Image Grid.Row="0"
                 ></Image>
-            <ScrollViewer Grid.Row="1"
-                    Padding="0"
-                    Background="Transparent"
-                    Cursor="Hand">
-                <StackPanel Margin="0,3,10,0">
-                    <!--  標題  -->
-                    <TextBlock
-                            MaxHeight="54"
-                            Margin="0,0,0,8"
-                            FontSize="19"
-                            FontWeight="Medium"
-                            Text="{Binding Title}"
-                            TextTrimming="CharacterEllipsis"
-                            TextWrapping="Wrap" />
 
-                    <!--  觀看次數與發布時間  -->
-                    <TextBlock Margin="0,0,0,10" FontSize="14">
-                            <Run Text="{Binding ViewCount, Converter={StaticResource ViewCountConverter}}" />
-                            <Run Text=" ‧ " />
-                            <Run Text="{Binding PublishedAt, Converter={StaticResource PublishedTimeConverter}}" />
-                    </TextBlock>
 
-                    <!--  頻道按鈕  -->
-                    <Button
-                            Margin="-4,0,0,10"
-                            Padding="4"
-                            HorizontalAlignment="Left"
-                            Background="Transparent"
-                            BorderThickness="0"
+            <Grid Margin="0,10,0,0">
+                <Grid.RowDefinitions>
+                    <!-- 影片標題 -->
+                    <RowDefinition Height="Auto"/>
+
+                    <!-- 頻道與操作按鈕 -->
+                    <RowDefinition Height="Auto"/>
+
+                    <!-- 影片說明 -->
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 影片標題 -->
+                <TextBlock
+                    Grid.Row="0"
+                    Text="{Binding Title}"
+                    FontSize="23"
+                    FontWeight="Bold"
+                    Foreground="White"
+                    TextWrapping="Wrap"
+                    Margin="0,0,0,15"/>
+
+                <!-- 頻道與操作按鈕 -->
+                <Grid Grid.Row="1" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- 頻道按鈕： -->
+                    <StackPanel
+                        Grid.Column="0"
+                        HorizontalAlignment="Left"
+                        Orientation="Horizontal">
+
+                        <!-- 1. 左側：圓形大頭照按鈕（可點擊連到頻道） -->
+                        <Button
+                            Width="40"
+                            Height="40"
+                            Margin="0,0,12,0"
                             Command="{Binding GoToChannelCommand}"
                             Cursor="Hand">
-                        <StackPanel Orientation="Horizontal">
-                            <Ellipse
-                                    Width="24"
-                                    Height="24"
-                                    Margin="0,0,8,0">
-                                <Ellipse.Fill>
-                                    <ImageBrush ImageSource="{Binding ChannelThumbnailUrl}" Stretch="UniformToFill" />
-                                </Ellipse.Fill>
-                            </Ellipse>
-                            <TextBlock
-                                    VerticalAlignment="Center"
-                                    FontSize="14"
-                                    Text="{Binding ChannelTitle}" />
-                        </StackPanel>
-                        <Button.Template>
-                            <ControlTemplate TargetType="Button">
-                                <Border
-                                        x:Name="bg"
-                                        Background="Transparent"
-                                        CornerRadius="16">
-                                    <ContentPresenter
-                                            HorizontalAlignment="Center"
-                                            VerticalAlignment="Center"
-                                            ContentSource="Content" />
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="bg" Property="Background" Value="#1A000000" />
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Button.Template>
-                    </Button>
-                </StackPanel>
-            </ScrollViewer>
-        </Grid>
-        <ScrollViewer Grid.Column="1">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Ellipse Width="40" Height="40">
+                                            <Ellipse.Fill>
+                                                <ImageBrush
+                                                    ImageSource="{Binding ChannelThumbnailUrl}"
+                                                    Stretch="UniformToFill"/>
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                        <!-- 滑鼠移上去時的微亮遮罩 -->
+                                        <Ellipse
+                                            x:Name="hoverOverlay"
+                                            Width="40"
+                                            Height="40"
+                                            Fill="Transparent"/>
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter
+                                                TargetName="hoverOverlay"
+                                                Property="Fill"
+                                                Value="#1AFFFFFF"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
 
-        </ScrollViewer>
+                        <!-- 2. 右側：頻道名稱（可點） + 訂閱者數（純文字、不可點） -->
+                        <StackPanel VerticalAlignment="Center">
+                            <Button
+                                Padding="0"
+                                HorizontalAlignment="Left"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Command="{Binding GoToChannelCommand}"
+                                Cursor="Hand">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border
+                                            x:Name="titleBg"
+                                            Padding="2,1"
+                                            Background="Transparent"
+                                            CornerRadius="4">
+                                            <ContentPresenter ContentSource="Content"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter
+                                                    TargetName="titleBg"
+                                                    Property="Background"
+                                                    Value="#1AFFFFFF"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+
+                                <TextBlock
+                                    FontSize="16"
+                                    FontWeight="SemiBold"
+                                    Foreground="White"
+                                    Text="{Binding ChannelTitle}"
+                                    TextTrimming="CharacterEllipsis"/>
+                            </Button>
+
+                            <!-- 訂閱者數：純 TextBlock，不可點擊 -->
+                            <TextBlock
+                                Margin="2,2,0,0"
+                                FontSize="12"
+                                Foreground="#AAAAAA"
+                                Text="{Binding SubscriberCountText}"
+                                TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- 右側操作按鈕 -->
+                    <StackPanel
+                        Grid.Column="2"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                        <!-- 訂閱 -->
+                        <Button
+                            Content="訂閱"
+                            Padding="20,10"
+                            Margin="5,0"
+                            Background="White"
+                            Foreground="Black"
+                            FontWeight="Bold"
+                            BorderThickness="0"
+                            Cursor="Hand"/>
+
+                        <!-- 喜歡與不喜歡 -->
+                        <Border
+                            Background="#303030"
+                            CornerRadius="25"
+                            Margin="8,0">
+
+                            <StackPanel Orientation="Horizontal">
+
+                                <Button
+                                    Content="👍"
+                                    Padding="12,9"
+                                    Background="Transparent"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand"/>
+
+                                <TextBlock
+                                    Text="{Binding LikeCount}"
+                                    Foreground="White"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,12,0"/>
+
+                                <Border
+                                    Width="1"
+                                    Background="#555555"
+                                    Margin="0,5"/>
+
+                                <Button
+                                    Content="👎"
+                                    Padding="12,9"
+                                    Background="Transparent"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Cursor="Hand"/>
+
+                            </StackPanel>
+                        </Border>
+
+                        <Grid>
+                            <!-- 儲存按鈕（內容維持原本的書籤 Path 不變） -->
+                            <ToggleButton
+                                x:Name="savePlaylistButton"
+                                Width="100"
+                                Height="40"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Command="{Binding OpenPlayListPopupCommand}"
+                                Cursor="Hand"
+                                Foreground="White"
+                                IsChecked="{Binding IsPlayListPopupOpen}">
+
+                                <ToggleButton.Content>
+                                    <StackPanel Margin="12,0" Orientation="Horizontal">
+                                        <Path
+                                            Width="18"
+                                            Height="20"
+                                            VerticalAlignment="Center"
+                                            Data="M 5,3 L 19,3 L 19,21 L 12,15.5 L 5,21 Z"
+                                            Fill="Transparent"
+                                            Stretch="Uniform"
+                                            Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ToggleButton}}"
+                                            StrokeLineJoin="Round"
+                                            StrokeThickness="2" />
+                                    </StackPanel>
+                                </ToggleButton.Content>
+
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border
+                                            x:Name="bg"
+                                            Background="#EEEEEE"
+                                            BorderBrush="Transparent"
+                                            BorderThickness="0"
+                                            CornerRadius="20">
+                                            <ContentPresenter
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                ContentSource="Content" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bg" Property="Background" Value="#DDDDDD" />
+                                            </Trigger>
+                                            <Trigger Property="IsChecked" Value="True">
+                                                <Setter TargetName="bg" Property="Background" Value="#CCCCCC" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+
+                            <!-- ===================================================== -->
+                            <!-- 播放清單 Popup                                         -->
+                            <!-- ===================================================== -->
+                            <Popup
+                                AllowsTransparency="True"
+                                IsOpen="{Binding IsPlayListPopupOpen}"
+                                Placement="Center"
+                                PlacementTarget="{Binding RelativeSource={RelativeSource AncestorType=Window}}"
+                                StaysOpen="False">
+                                <playListControl:PlayList />
+                            </Popup>
+                        </Grid>
+
+                    </StackPanel>
+                </Grid>
+
+                <!-- 影片說明 -->
+                <Border
+                    Grid.Row="2"
+                    Background="#272727"
+                    CornerRadius="12"
+                    Padding="12">
+
+                    <ScrollViewer
+                        VerticalScrollBarVisibility="Auto"
+                        HorizontalScrollBarVisibility="Disabled"
+                        MaxHeight="200">
+
+                        <StackPanel>
+
+                            <!-- 觀看次數與發布時間 -->
+                            <TextBlock
+                                Margin="0,0,0,10"
+                                FontSize="14"
+                                Foreground="White"
+                                FontWeight="Bold">
+
+                            <Run Text="{Binding ViewCount, Converter={StaticResource ViewCountConverter}}"/>
+                            <Run Text=" ‧ "/>
+                            <Run Text="{Binding PublishedAt, Converter={StaticResource PublishedTimeConverter}}"/>
+
+                            </TextBlock>
+
+                            <!-- 影片描述 -->
+                            <TextBlock
+                                Text="{Binding Description}"
+                                Foreground="White"
+                                FontSize="14"
+                                TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                    </ScrollViewer>
+                </Border>
+
+            </Grid>
+        </Grid>
 
     </Grid>
 

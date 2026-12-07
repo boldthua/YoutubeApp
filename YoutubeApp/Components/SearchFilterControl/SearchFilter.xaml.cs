@@ -26,18 +26,6 @@ namespace YoutubeApp.Components.SearchFilterControl
             InitializeComponent();
             SearchFilterContext context = new SearchFilterContext();
             searchFilterComponent.DataContext = context;
-            //var showResultPage = Application.Current. ;
-            //context.OnRequestClose += () =>
-            //{
-            //    if (showResultPage != null)
-            //    {
-            //        // 在主視窗尋找 searchFilterButton 並取消勾選
-            //        if (showResultPage.FindName("searchFilterButton") is System.Windows.Controls.Primitives.ToggleButton btn)
-            //        {
-            //            btn.IsChecked = false; // Popup 會因為 TwoWay 綁定自動關閉！
-            //        }
-            //    }
-            //};
         }
 
         public static readonly DependencyProperty MyUserValueProperty = DependencyProperty.Register(

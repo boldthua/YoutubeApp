@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using YoutubeAPI;
 using YoutubeAPI.Models;
+using YoutubeAPI.Videos;
 using YoutubeApp.Models;
 using static YoutubeApp.Contracts.VideoDetailContract;
 using static YoutubeApp.Contracts.VideoSearchContract;
@@ -35,61 +36,28 @@ namespace YoutubeApp.Presenters
         public async Task GetVideoInfo(string videoId)
         {
             var results = await context.video.GetVideoDescription(videoId);
+            var videoItem = results.items[0];
 
-            string channelId = results.items[0].snippet.channelId;
+            string channelId = videoItem.snippet.channelId;
 
-            ChannelsModel channel =
+            ChannelsModel channels =
                 await context.channels.GetChannelInfoByChannelIDAsync(channelId);
+            var channel = channels.items[0];
 
-            var channelDict = channel.items
-                .ToDictionary(c => c.id, c => c)
-                ?? new Dictionary<string, ChannelsModel.Item>();
-
-            List<YouTubeVideoMapSource> mapSources = new List<YouTubeVideoMapSource>();
-
-            foreach (var video in results.items)
+            YouTubeVideoViewModel videoViewModel = new YouTubeVideoViewModel
             {
-                ChannelsModel.Item channel = null;
+                VideoId = videoItem.id,
+                Title = videoItem.snippet.title,
+                Duration = videoItem.contentDetails.duration,
+                ViewCount = videoItem.statistics.viewCount,
+                PublishedAt = videoItem.snippet.publishedAt,
+                VideoThumbnailUrl = videoItem.snippet.thumbnails.high.url,
+                ChannelTitle = videoItem.snippet.channelTitle,
+                ChannelID = videoItem.snippet.channelId,
+                ChannelThumbnailUrl = channel.snippet.thumbnails.medium.url
+            };
 
-                if (!string.IsNullOrEmpty(video.snippet?.channelId))
-                {
-                    channelDict.TryGetValue(video.snippet.channelId, out channel);
-                }
-
-                YouTubeVideoMapSource source = new YouTubeVideoMapSource
-                {
-                    Video = video,
-                    ChannelThumbnailUrl = channel.snippet.thumbnails.medium.url
-                };
-
-                mapSources.Add(source);
-            }
-
-            List<YouTubeVideoViewModel> videoViewModels = new List<YouTubeVideoViewModel>();
-
-            foreach (var videoChannelSet in mapSources)
-            {
-                AutoMapper.Mapper mapper = new Mapper();
-
-                YouTubeVideoViewModel vm =
-                    mapper.Map<YouTubeVideoViewModel, YouTubeVideoMapSource>(
-                        videoChannelSet,
-                        exp =>
-                        {
-                            exp.ForMember(dest => dest.VideoId, src => src.Video.id);
-                            exp.ForMember(dest => dest.Title, src => src.Video.snippet.title);
-                            exp.ForMember(dest => dest.Duration, src => src.Video.contentDetails.duration);
-                            exp.ForMember(dest => dest.ViewCount, src => src.Video.statistics.viewCount);
-                            exp.ForMember(dest => dest.PublishedAt, src => src.Video.snippet.publishedAt);
-                            exp.ForMember(dest => dest.VideoThumbnailUrl, src => src.Video.snippet.thumbnails.high.url);
-                            exp.ForMember(dest => dest.ChannelTitle, src => src.Video.snippet.channelTitle);
-                            exp.ForMember(dest => dest.ChannelID, src => src.Video.snippet.channelId);
-                            exp.ForMember(dest => dest.ChannelThumbnailUrl, src => src.ChannelThumbnailUrl);
-                        });
-
-                videoViewModels.Add(vm);
-            }
-            view.videoInfoResponse(videoViewModels);
+            view.videoInfoResponse(videoViewModel);
         }
     }
 }

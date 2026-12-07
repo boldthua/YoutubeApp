@@ -10,6 +10,8 @@ using YoutubeApp.Models;
 using YoutubeApp.Utilities;
 using static YoutubeApp.Contracts.VideoDetailContract;
 using static YoutubeApp.Contracts.VideoSearchContract;
+using System.Collections.ObjectModel;
+using YoutubeAPI.PlayLists;
 
 namespace YoutubeApp.ViewModels
 {
@@ -18,6 +20,7 @@ namespace YoutubeApp.ViewModels
     {
         IVideoDetailPresenter presenter;
         public string VideoId { get; set; }
+        public 
         public VideoDetailContext(INavigationService service)
         {
 
@@ -28,7 +31,13 @@ namespace YoutubeApp.ViewModels
         {
             VideoId = data as string;
 
+            presenter.GetVideoInfo(VideoId);
+
         }
 
+        public void VideoInfoResponse()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

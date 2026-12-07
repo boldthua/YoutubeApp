@@ -31,6 +31,7 @@ namespace YoutubeApp
         private INavigationService navigation;
 
         public ChannelsModel.Item myAccount { get; set; }
+        public static User User { get; set; }
 
         public ViewModel(INavigationService navigation)
         {
@@ -64,9 +65,10 @@ namespace YoutubeApp
             }
         }
 
-        public void MyAccountResponse(ChannelsModel.Item myAccount)
+        public void MyAccountResponse(ChannelsModel.Item myAccount, PlayListItemsList lists)
         {
             this.myAccount = myAccount;
+            User = new User(myAccount, lists);
         }
 
         void INavigationAware.OnNavigated(object data)

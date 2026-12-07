@@ -31,7 +31,10 @@ namespace YoutubeApp
         public async Task GetMyAccountInfo()
         {
             var result = await context.channels.GetMyChannelInfoAsync();
-            view.MyAccountResponse(result.items[0]);
+
+            var playLists = await context.playList.GetPlayListsByMyselfAsync();
+
+            view.MyAccountResponse(result.items[0], playLists);
         }
 
     }
