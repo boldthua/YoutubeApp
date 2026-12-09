@@ -19,6 +19,9 @@ namespace YoutubeApp.Models
         public string VideoThumbnailUrl { get; set; }
 
         public string ChannelThumbnailUrl { get; set; }
+        public string Description { get; set; }
+        public string LikeCount { get; set; }
+        public string SubscriberCountText { get; set; }
 
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using YoutubeApp.Models;
 
 namespace YoutubeApp.Contracts
 {
@@ -10,7 +11,7 @@ namespace YoutubeApp.Contracts
     {
         public interface IVideoDetailView
         {
-            void VideoInfoResponse();
+            void VideoInfoResponse(YouTubeVideoViewModel videoViewModel);
 
         }
 

@@ -12,32 +12,33 @@ using static YoutubeApp.Contracts.VideoDetailContract;
 using static YoutubeApp.Contracts.VideoSearchContract;
 using System.Collections.ObjectModel;
 using YoutubeAPI.PlayLists;
+using YoutubeApp.Presenters;
 
 namespace YoutubeApp.ViewModels
 {
     [AddINotifyPropertyChangedInterface]
-    internal class VideoDetailContext : IVideoDetailView, INavigationAware
+    public class VideoDetailContext : IVideoDetailView, INavigationAware
     {
-        IVideoDetailPresenter presenter;
+        IVideoDetailPresenter presenter { get; set; }
         public string VideoId { get; set; }
-        public 
+        public YouTubeVideoViewModel videoViewModel { get; set; }
         public VideoDetailContext(INavigationService service)
         {
-
+            presenter = new VideoDetailPresenter(this);
         }
 
 
-        public void OnNavigated(object data)
+        public async void OnNavigated(object data)
         {
             VideoId = data as string;
 
-            presenter.GetVideoInfo(VideoId);
+            await presenter.GetVideoInfo(VideoId);
 
         }
 
-        public void VideoInfoResponse()
+        public void VideoInfoResponse(YouTubeVideoViewModel videoViewModel)
         {
-            throw new NotImplementedException();
+            this.videoViewModel = videoViewModel;
         }
     }
 }

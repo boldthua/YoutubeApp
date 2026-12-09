@@ -49,7 +49,7 @@
                 <!-- 影片標題 -->
                 <TextBlock
                     Grid.Row="0"
-                    Text="{Binding Title}"
+                    Text="{Binding videoViewModel.Title}"
                     FontSize="23"
                     FontWeight="Bold"
                     Foreground="White"
@@ -83,7 +83,7 @@
                                         <Ellipse Width="40" Height="40">
                                             <Ellipse.Fill>
                                                 <ImageBrush
-                                                    ImageSource="{Binding ChannelThumbnailUrl}"
+                                                    ImageSource="{Binding videoViewModel.ChannelThumbnailUrl}"
                                                     Stretch="UniformToFill"/>
                                             </Ellipse.Fill>
                                         </Ellipse>
@@ -148,7 +148,7 @@
                                 Margin="2,2,0,0"
                                 FontSize="12"
                                 Foreground="#AAAAAA"
-                                Text="{Binding SubscriberCountText}"
+                                Text="{Binding videoViewModel.SubscriberCountText, Converter={StaticResource ViewCountConverter}}"
                                 TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                     </StackPanel>
@@ -300,9 +300,9 @@
                                 Foreground="White"
                                 FontWeight="Bold">
 
-                            <Run Text="{Binding ViewCount, Converter={StaticResource ViewCountConverter}}"/>
+                            <!--<Run Text="{Binding videoViewModel.ViewCount, Converter={StaticResource ViewCountConverter}}"/>
                             <Run Text=" ‧ "/>
-                            <Run Text="{Binding PublishedAt, Converter={StaticResource PublishedTimeConverter}}"/>
+                            <Run Text="{Binding videoViewModel.PublishedAt, Converter={StaticResource PublishedTimeConverter}}"/>-->
 
                             </TextBlock>
 

@@ -48,16 +48,19 @@ namespace YoutubeApp.Presenters
             {
                 VideoId = videoItem.id,
                 Title = videoItem.snippet.title,
+                Description = videoItem.snippet.description,
                 Duration = videoItem.contentDetails.duration,
                 ViewCount = videoItem.statistics.viewCount,
+                LikeCount = videoItem.statistics.likeCount,
                 PublishedAt = videoItem.snippet.publishedAt,
                 VideoThumbnailUrl = videoItem.snippet.thumbnails.high.url,
                 ChannelTitle = videoItem.snippet.channelTitle,
                 ChannelID = videoItem.snippet.channelId,
-                ChannelThumbnailUrl = channel.snippet.thumbnails.medium.url
+                ChannelThumbnailUrl = channel.snippet.thumbnails.medium.url,
+                SubscriberCountText = channel?.statistics?.subscriberCount ?? "0"
             };
 
-            view.videoInfoResponse(videoViewModel);
+            view.VideoInfoResponse(videoViewModel);
         }
     }
 }

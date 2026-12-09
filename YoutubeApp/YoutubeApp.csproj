@@ -95,7 +95,7 @@
     <Reference Include="PresentationFramework" />
     <Reference Include="WindowsBase" />
     <Reference Include="YoutubeAPI">
-      <HintPath>..\..\..\source\repos\YoutubeAPI\YoutubeAPI\bin\Debug\YoutubeAPI.dll</HintPath>
+      <HintPath>..\..\YoutubeAPI\YoutubeAPI\bin\Debug\YoutubeAPI.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
