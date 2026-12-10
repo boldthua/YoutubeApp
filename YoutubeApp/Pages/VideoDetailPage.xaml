@@ -52,7 +52,7 @@
                     Text="{Binding videoViewModel.Title}"
                     FontSize="23"
                     FontWeight="Bold"
-                    Foreground="White"
+                    Foreground="Black"
                     TextWrapping="Wrap"
                     Margin="0,0,0,15"/>
 
@@ -137,9 +137,9 @@
 
                                 <TextBlock
                                     FontSize="16"
-                                    FontWeight="SemiBold"
-                                    Foreground="White"
-                                    Text="{Binding ChannelTitle}"
+                                    FontWeight="Normal"
+                                    Foreground="Black"
+                                    Text="{Binding videoViewModel.ChannelTitle}"
                                     TextTrimming="CharacterEllipsis"/>
                             </Button>
 
@@ -148,7 +148,7 @@
                                 Margin="2,2,0,0"
                                 FontSize="12"
                                 Foreground="#AAAAAA"
-                                Text="{Binding videoViewModel.SubscriberCountText, Converter={StaticResource ViewCountConverter}}"
+                                Text="{Binding videoViewModel.SubscriberCountText, Converter={StaticResource ViewCountConverter}, StringFormat={}{0} 個訂閱者}"
                                 TextTrimming="CharacterEllipsis"/>
                         </StackPanel>
                     </StackPanel>
@@ -182,12 +182,12 @@
                                     Content="👍"
                                     Padding="12,9"
                                     Background="Transparent"
-                                    Foreground="White"
+                                    Foreground="Black"
                                     BorderThickness="0"
                                     Cursor="Hand"/>
 
                                 <TextBlock
-                                    Text="{Binding LikeCount}"
+                                    Text="{Binding videoViewModel.LikeCount}"
                                     Foreground="White"
                                     VerticalAlignment="Center"
                                     Margin="0,0,12,0"/>
@@ -201,7 +201,7 @@
                                     Content="👎"
                                     Padding="12,9"
                                     Background="Transparent"
-                                    Foreground="White"
+                                    Foreground="Black"
                                     BorderThickness="0"
                                     Cursor="Hand"/>
 

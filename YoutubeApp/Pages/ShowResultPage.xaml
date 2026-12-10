@@ -28,7 +28,7 @@
         <DataTemplate DataType="{x:Type models:YouTubeVideoViewModel}">
             <Grid Margin="4">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="360" />
+                    <RowDefinition Height="225" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 

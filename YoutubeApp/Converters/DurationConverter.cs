@@ -51,11 +51,11 @@ namespace YoutubeApp.Converters
                 {
                     // 1310000 -> 131萬
                     // 1315000 -> 131.5萬 (保留一位小數)
-                    return $"{count / 10000.0:0.#}萬次觀看";
+                    return $"{count / 10000.0:0.#}萬";
                 }
-                return $"{count}次觀看";
+                return $"{count}";
             }
-            return "無觀看次數";
+            return "0";
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
