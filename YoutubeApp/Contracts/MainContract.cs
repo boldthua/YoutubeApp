@@ -12,7 +12,7 @@ namespace YoutubeApp.Contracts
     {
         public interface IMainView
         {
-            void MyAccountResponse(ChannelsModel.Item myAccount, PlayListItemsList lists);
+            void MyAccountResponse(ChannelsModel.Item myAccount, List<MyPlayLists> lists);
         }
         public interface IMainPresenter
         {

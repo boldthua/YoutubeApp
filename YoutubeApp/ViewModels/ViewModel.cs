@@ -65,7 +65,7 @@ namespace YoutubeApp
             }
         }
 
-        public void MyAccountResponse(ChannelsModel.Item myAccount, PlayListItemsList lists)
+        public void MyAccountResponse(ChannelsModel.Item myAccount, List<MyPlayLists> lists)
         {
             this.myAccount = myAccount;
             User = new User(myAccount, lists);

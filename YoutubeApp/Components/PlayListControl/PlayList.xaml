@@ -1,12 +1,297 @@
-﻿<UserControl x:Class="YoutubeApp.Components.PlayListControl.PlayList"
-             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:YoutubeApp.Components.PlayListControl"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
-            
-    </Grid>
+﻿<UserControl
+    x:Class="YoutubeApp.Components.PlayListControl.PlayList"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:YoutubeApp.Components.PlayListControl"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="550"
+    Height="450"
+    d:DesignHeight="450"
+    d:DesignWidth="550"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+
+        <!-- 播放清單項目 Button 樣式 -->
+        <Style x:Key="PlayListItemButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border
+                            x:Name="ButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter
+                                    TargetName="ButtonBorder"
+                                    Property="Background"
+                                    Value="#F5F5F5"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter
+                                    TargetName="ButtonBorder"
+                                    Property="Background"
+                                    Value="#EAEAEA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 新增播放清單 Button 樣式 -->
+        <Style x:Key="AddPlayListButtonStyle" TargetType="{x:Type Button}">
+            <Setter Property="Background" Value="#F2F2F2"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="54"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Focusable" Value="False"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border
+                            x:Name="AddButtonBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="30">
+
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter
+                                    TargetName="AddButtonBorder"
+                                    Property="Background"
+                                    Value="#E8E8E8"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter
+                                    TargetName="AddButtonBorder"
+                                    Property="Background"
+                                    Value="#DEDEDE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border
+        x:Name="playListComponent"
+        Background="White"
+        CornerRadius="20"
+        Padding="16"
+        ClipToBounds="False">
+
+        <Border.Effect>
+            <DropShadowEffect
+                Color="#000000"
+                BlurRadius="20"
+                ShadowDepth="3"
+                Opacity="0.15"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <!-- 標題 -->
+                <RowDefinition Height="42"/>
+
+                <!-- 播放清單 -->
+                <RowDefinition Height="*"/>
+
+                <!-- 新增播放清單 -->
+                <RowDefinition Height="74"/>
+            </Grid.RowDefinitions>
+
+            <!-- 標題區 -->
+            <Grid Grid.Row="0">
+                <TextBlock
+                    Text="儲存至..."
+                    FontSize="23"
+                    FontWeight="Bold"
+                    Foreground="#0F0F0F"
+                    VerticalAlignment="Center"
+                    Margin="4,0,0,6"/>
+            </Grid>
+
+            <!-- 播放清單列表 -->
+            <Grid Grid.Row="1">
+                <ScrollViewer
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+
+                    <ItemsControl ItemsSource="{Binding PlayLists}">
+
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+
+                                <Button
+                                    Height="72"
+                                    Margin="0,0,0,2"
+                                    CommandParameter="{Binding}">
+                                    <Button.Style>
+                                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource PlayListItemButtonStyle}">
+                                            <!-- 預設：尚未加入影片 -> AddVideoCommand -->
+                                            <Setter Property="Command"
+                                                    Value="{Binding DataContext.AddVideoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                                            <Style.Triggers>
+                                                <!-- 已包含影片 -> RemoveVideoCommand -->
+                                                <DataTrigger Binding="{Binding IsVideoInPlayList}" Value="True">
+                                                    <Setter Property="Command"
+                                                            Value="{Binding DataContext.RemoveVideoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="86"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="42"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- 播放清單縮圖 -->
+                                        <Border
+                                            Grid.Column="0"
+                                            Width="76"
+                                            Height="50"
+                                            CornerRadius="7"
+                                            Background="#D9D9D9"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center">
+
+                                            <Image
+                                                Source="{Binding PlayListItem.snippet.thumbnails.medium.url}"
+                                                Width="76"
+                                                Height="50"
+                                                Stretch="UniformToFill"/>
+
+                                        </Border>
+
+                                        <!-- 播放清單名稱與隱私狀態 -->
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            Orientation="Vertical"
+                                            VerticalAlignment="Center"
+                                            Margin="4,0,0,0">
+
+                                            <TextBlock
+                                                Text="{Binding PlayListItem.snippet.title}"
+                                                FontSize="18"
+                                                FontWeight="Normal"
+                                                Foreground="#202124"
+                                                TextTrimming="CharacterEllipsis"/>
+
+                                            <TextBlock
+                                                Text="{Binding PlayListItem.status.privacyStatus}"
+                                                FontSize="14"
+                                                Foreground="#777777"
+                                                Margin="0,4,0,0"/>
+
+                                        </StackPanel>
+
+                                        <!-- 右側書籤圖示 -->
+                                        <Grid
+                                            Grid.Column="2"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center">
+                                            <Path
+                                                Width="24"
+                                                Height="27"
+                                                Data="M 5,2 L 19,2 Q 21,2 21,4 L 21,22 L 12,16 L 3,22 L 3,4 Q 3,2 5,2 Z"
+                                                Stroke="#0F0F0F"
+                                                StrokeThickness="1.8"
+                                                StrokeLineJoin="Round"
+                                                Stretch="Uniform">
+                                                <Path.Style>
+                                                    <Style TargetType="{x:Type Path}">
+                                                        <!-- 預設：空心 -->
+                                                        <Setter Property="Fill" Value="Transparent" />
+                                                        <Style.Triggers>
+                                                            <!-- 已加入播放清單：實心 -->
+                                                            <DataTrigger Binding="{Binding IsVideoInPlayList}" Value="True">
+                                                                <Setter Property="Fill" Value="#0F0F0F" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Path.Style>
+                                            </Path>
+                                        </Grid>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- 底部新增播放清單 -->
+            <Border
+                Grid.Row="2"
+                BorderBrush="#D9D9D9"
+                BorderThickness="0,1,0,0"
+                Padding="0,16,0,0">
+
+                <Button
+                    Style="{StaticResource AddPlayListButtonStyle}"
+                    Command="{Binding AddNewPlayListCommand}">
+
+                    <StackPanel
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+
+                        <!-- 加號 -->
+                        <TextBlock
+                            Text="+"
+                            FontSize="30"
+                            FontWeight="Normal"
+                            Foreground="#0F0F0F"
+                            VerticalAlignment="Center"
+                            Margin="0,-3,10,0"/>
+
+                        <!-- 文字 -->
+                        <TextBlock
+                            Text="新增播放清單"
+                            FontSize="18"
+                            Foreground="#0F0F0F"
+                            VerticalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Button>
+
+            </Border>
+        </Grid>
+    </Border>
 </UserControl>

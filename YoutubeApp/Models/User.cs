@@ -13,9 +13,9 @@ namespace YoutubeApp.Models
         public static string Id { get; set; } = string.Empty;
         public static string Name { get; set; } = string.Empty;
         public static string ImageUrl { get; set; } = string.Empty;
-        public static PlayListItemsList PlayList { get; set; } = new PlayListItemsList();
+        public static List<MyPlayLists> PlayList { get; set; } = new List<MyPlayLists>();
 
-        public User(ChannelsModel.Item myAccount, PlayListItemsList lists)
+        public User(ChannelsModel.Item myAccount, List<MyPlayLists> lists)
         {
             if (myAccount == null) return;
 
@@ -26,7 +26,6 @@ namespace YoutubeApp.Models
                        ?? string.Empty;
 
             PlayList = lists;
-
         }
     }
 }
