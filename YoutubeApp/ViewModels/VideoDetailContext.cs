@@ -20,9 +20,6 @@ namespace YoutubeApp.ViewModels
     [AddINotifyPropertyChangedInterface]
     public class VideoDetailContext : IVideoDetailView, INavigationAware
     {
-        public ICommand AddVideoCommand { get; set; }
-        public ICommand RemoveVideoCommand { get; set; }
-        public ICommand AddNewPlayListCommand { get; set; }
         IVideoDetailPresenter presenter { get; set; }
         public string VideoId { get; set; }
         public YouTubeVideoViewModel videoViewModel { get; set; }
@@ -37,7 +34,6 @@ namespace YoutubeApp.ViewModels
             VideoId = data as string;
 
             await presenter.GetVideoInfo(VideoId);
-
         }
 
         public void VideoInfoResponse(YouTubeVideoViewModel videoViewModel)

@@ -117,6 +117,7 @@
     </Compile>
     <Compile Include="Components\SearchFilterControl\SearchFilterContext.cs" />
     <Compile Include="Contracts\MainContract.cs" />
+    <Compile Include="Contracts\PlayListContract.cs" />
     <Compile Include="Contracts\VideoDetailContract.cs" />
     <Compile Include="Converters\DurationConverter.cs" />
     <Compile Include="Models\ChannelListResponse.cs" />
@@ -138,6 +139,7 @@
       <DependentUpon>ShowResultPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Presenters\MainPresenter.cs" />
+    <Compile Include="Presenters\PlayListPresenter.cs" />
     <Compile Include="Presenters\VideoDetailPresenter.cs" />
     <Compile Include="Utilities\INavigationAware.cs" />
     <Compile Include="Utilities\INavigationService.cs" />

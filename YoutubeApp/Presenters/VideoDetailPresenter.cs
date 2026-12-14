@@ -62,21 +62,5 @@ namespace YoutubeApp.Presenters
 
             view.VideoInfoResponse(videoViewModel);
         }
-
-        public async Task AddVideoInPlayList(string playListId, string videoId)
-        {
-            var result = await context.playList.AddVideoAsync(playListId, videoId);
-
-        }
-
-        public async Task DeleteVideoFromPlayList()
-        {
-            await context.playList.DeleteVideoAsync();
-        }
-
-        public async Task AddNewPlayList(string playListName)
-        {
-
-        }
     }
 }
