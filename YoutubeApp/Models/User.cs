@@ -10,10 +10,10 @@ namespace YoutubeApp.Models
 {
     public class User
     {
-        public static string Id { get; set; } = string.Empty;
-        public static string Name { get; set; } = string.Empty;
-        public static string ImageUrl { get; set; } = string.Empty;
-        public static List<MyPlayLists> PlayList { get; set; } = new List<MyPlayLists>();
+        public string Id { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public string ImageUrl { get; set; } = string.Empty;
+        public List<MyPlayLists> PlayList { get; set; } = new List<MyPlayLists>();
 
         public User(ChannelsModel.Item myAccount, List<MyPlayLists> lists)
         {

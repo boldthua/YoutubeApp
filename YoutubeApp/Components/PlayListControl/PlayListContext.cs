@@ -5,9 +5,11 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Navigation;
 using YoutubeAPI.Models;
+using YoutubeAPI.Videos;
 using YoutubeApp.Models;
 using YoutubeApp.Presenters;
 using YoutubeApp.Utilities;
@@ -22,26 +24,56 @@ namespace YoutubeApp.Components.PlayListControl
         public ICommand AddVideoCommand { get; set; }
         public ICommand RemoveVideoCommand { get; set; }
         public ICommand AddNewPlayListCommand { get; set; }
-        public string VideoId { get; set; }
+        private string videoId;
+        public string VideoId
+        {
+            get => videoId;
+            set
+            {
+                videoId = value;
+                RefreshVideoStatus();
+            }
+        }
         public ObservableCollection<PlayListSelectItem> PlayLists { get; set; }
+            = new ObservableCollection<PlayListSelectItem>();
+
+
         public PlayListContext()
         {
             presenter = new PlayListPresenter(this);
-            PlayLists = new ObservableCollection<PlayListSelectItem>(
-                User.PlayList.Select(item =>
-                    new PlayListSelectItem(
-                        item,
-                        item.videos?.Any(video => video.videoId == VideoId) == true
-                    )
-                )
-            );
+
             AddVideoCommand = new RelayCommand<string>(async (playListId) =>
             {
-                if (playListId != null)
+                if (!string.IsNullOrEmpty(playListId) &&
+                    !string.IsNullOrEmpty(VideoId))
                 {
                     await presenter.AddVideoInPlayList(playListId, VideoId);
                 }
             });
+
+            ViewModel.UserChanged += OnUserChanged;
+
+            // 如果 User 已經存在，直接載入
+            if (ViewModel.User != null)
+            {
+                RefreshPlayLists();
+            }
+        }
+
+        public void RefreshPlayLists()
+        {
+            PlayLists.Clear();
+
+            if (ViewModel.User?.PlayList == null)
+                return;
+
+            foreach (var item in ViewModel.User.PlayList)
+            {
+                PlayLists.Add(new PlayListSelectItem(
+                    item,
+                    item.videos?.Any(video => video.videoId == VideoId) == true
+                ));
+            }
         }
 
         public void RefreshVideoStatus()
@@ -55,9 +87,16 @@ namespace YoutubeApp.Components.PlayListControl
             }
         }
 
-        public void AddPlayListResponse()
+        public void RefreshMyAccountResponse(
+            ChannelsModel.Item myAccount,
+            List<MyPlayLists> lists)
         {
-            RefreshVideoStatus();
+            ViewModel.UpdateUser(new User(myAccount, lists));
+        }
+
+        private void OnUserChanged(User user)
+        {
+            RefreshPlayLists();
         }
     }
 

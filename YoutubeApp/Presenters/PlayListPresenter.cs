@@ -19,7 +19,9 @@ namespace YoutubeApp.Presenters
         public async Task AddVideoInPlayList(string playListId, string videoId)
         {
             var result = await context.playList.AddVideoAsync(playListId, videoId);
-            view.AddPlayListResponse();
+
+            // 重新取得最新播放清單資料
+            await RefreshMyAccountInfo();
         }
 
         public async Task RemoveVideoFromPlayList(string playListVideoId)

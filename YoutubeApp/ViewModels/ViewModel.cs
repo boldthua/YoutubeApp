@@ -33,6 +33,14 @@ namespace YoutubeApp
         public ChannelsModel.Item myAccount { get; set; }
         public static User User { get; set; }
 
+        public static event Action<User> UserChanged;
+
+        public static void UpdateUser(User user)
+        {
+            User = user;
+            UserChanged?.Invoke(user);
+        }
+
         public ViewModel(INavigationService navigation)
         {
             this.navigation = navigation;
@@ -68,7 +76,7 @@ namespace YoutubeApp
         public void MyAccountResponse(ChannelsModel.Item myAccount, List<MyPlayLists> lists)
         {
             this.myAccount = myAccount;
-            User = new User(myAccount, lists);
+            UpdateUser(new User(myAccount, lists));
         }
 
         void INavigationAware.OnNavigated(object data)
