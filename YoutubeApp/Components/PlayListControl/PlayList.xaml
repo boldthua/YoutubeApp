@@ -168,7 +168,7 @@
                                                 <!-- 已包含影片 -> RemoveVideoCommand -->
                                                 <DataTrigger Binding="{Binding IsVideoInPlayList}" Value="True">
                                                     <Setter Property="Command"
-                                                            Value="{Binding RemoveVideoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+                                                            Value="{Binding DataContext.RemoveVideoCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>

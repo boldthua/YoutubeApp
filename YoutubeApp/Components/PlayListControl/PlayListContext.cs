@@ -13,6 +13,7 @@ using YoutubeAPI.Videos;
 using YoutubeApp.Models;
 using YoutubeApp.Presenters;
 using YoutubeApp.Utilities;
+using Microsoft.VisualBasic;
 using static YoutubeApp.Contracts.PlayListContract;
 
 namespace YoutubeApp.Components.PlayListControl
@@ -44,13 +45,33 @@ namespace YoutubeApp.Components.PlayListControl
 
             AddVideoCommand = new RelayCommand<string>(async (playListId) =>
             {
-                if (!string.IsNullOrEmpty(playListId) &&
-                    !string.IsNullOrEmpty(VideoId))
+                if (!string.IsNullOrEmpty(playListId) && !string.IsNullOrEmpty(VideoId))
                 {
                     await presenter.AddVideoInPlayList(playListId, VideoId);
                 }
             });
 
+            RemoveVideoCommand = new RelayCommand(async() =>
+            {
+                string removeVideoId = PlayLists.FirstOrDefault(p => p.IsVideoInPlayList)?.PlayListItem?.videos?.FirstOrDefault(v => v.videoId == VideoId)?.playlistItemId;
+                if (!string.IsNullOrEmpty(removeVideoId))
+                {
+                    await presenter.RemoveVideoFromPlayList(removeVideoId);
+                }
+            });
+
+            AddNewPlayListCommand = new RelayCommand(async() =>
+            {
+                string name = Interaction.InputBox(
+                                "請輸入播放清單名稱：",
+                                "新增播放清單",
+                                ""
+                            );
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    await presenter.AddNewPlayList(name.Trim());
+                }
+            });
             ViewModel.UserChanged += OnUserChanged;
 
             // 如果 User 已經存在，直接載入
@@ -81,15 +102,11 @@ namespace YoutubeApp.Components.PlayListControl
             foreach (var entry in PlayLists)
             {
                 entry.IsVideoInPlayList =
-                    entry.PlayListItem.videos?.Any(
-                        video => video.videoId == VideoId
-                    ) == true;
+                    entry.PlayListItem.videos?.Any(video => video.videoId == VideoId) == true;
             }
         }
 
-        public void RefreshMyAccountResponse(
-            ChannelsModel.Item myAccount,
-            List<MyPlayLists> lists)
+        public void RefreshMyAccountResponse(ChannelsModel.Item myAccount, List<MyPlayLists> lists)
         {
             ViewModel.UpdateUser(new User(myAccount, lists));
         }
@@ -97,6 +114,16 @@ namespace YoutubeApp.Components.PlayListControl
         private void OnUserChanged(User user)
         {
             RefreshPlayLists();
+        }
+
+        public void AddPlayListResponse()
+        {
+            MessageBox.Show("已成功加入播放清單！");
+        }
+
+        public void RemovePlayListResponse()
+        {
+            MessageBox.Show("已成功移除影片！");
         }
     }
 

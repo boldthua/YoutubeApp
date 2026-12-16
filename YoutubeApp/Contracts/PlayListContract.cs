@@ -13,6 +13,10 @@ namespace YoutubeApp.Contracts
         public interface IPlayListView
         {
             void RefreshMyAccountResponse(ChannelsModel.Item myAccount, List<MyPlayLists> lists);
+
+            void AddPlayListResponse();
+
+            void RemovePlayListResponse();
         }
 
         public interface IPlayListPresenter
