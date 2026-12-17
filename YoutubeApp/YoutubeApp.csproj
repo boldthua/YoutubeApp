@@ -60,6 +60,7 @@
     </Reference>
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.IO.Pipelines, Version=10.0.0.11, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>..\packages\System.IO.Pipelines.10.0.11\lib\net462\System.IO.Pipelines.dll</HintPath>
     </Reference>
@@ -106,6 +107,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Components\AddPlayListControl\AddPlayList.xaml.cs">
+      <DependentUpon>AddPlayList.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Components\PaginationControl\Pagination.xaml.cs">
       <DependentUpon>Pagination.xaml</DependentUpon>
     </Compile>
@@ -150,6 +154,10 @@
     <Compile Include="ViewModels\VideoDetailContext.cs" />
     <Compile Include="ViewModels\ShowResultContext.cs" />
     <Compile Include="ViewModels\ViewModel.cs" />
+    <Page Include="Components\AddPlayListControl\AddPlayList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Components\PaginationControl\Pagination.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

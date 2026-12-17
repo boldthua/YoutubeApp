@@ -23,7 +23,7 @@ namespace YoutubeApp.Contracts
         {
             Task AddVideoInPlayList(string playListId, string videoId);
             Task RemoveVideoFromPlayList(string palyListVideoId);
-            Task AddNewPlayList(string playListName);
+            Task AddNewPlayList(string playListName, bool isPublic);
             Task RefreshMyAccountInfo();
 
         }

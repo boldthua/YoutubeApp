@@ -25,6 +25,8 @@ namespace YoutubeApp.Components.PlayListControl
         public ICommand AddVideoCommand { get; set; }
         public ICommand RemoveVideoCommand { get; set; }
         public ICommand AddNewPlayListCommand { get; set; }
+        public string PlaylistName { get; set; }
+        public bool IsPublic { get; set; }
         private string videoId;
         public string VideoId
         {
@@ -51,7 +53,7 @@ namespace YoutubeApp.Components.PlayListControl
                 }
             });
 
-            RemoveVideoCommand = new RelayCommand(async() =>
+            RemoveVideoCommand = new RelayCommand(async () =>
             {
                 string removeVideoId = PlayLists.FirstOrDefault(p => p.IsVideoInPlayList)?.PlayListItem?.videos?.FirstOrDefault(v => v.videoId == VideoId)?.playlistItemId;
                 if (!string.IsNullOrEmpty(removeVideoId))
@@ -60,16 +62,11 @@ namespace YoutubeApp.Components.PlayListControl
                 }
             });
 
-            AddNewPlayListCommand = new RelayCommand(async() =>
+            AddNewPlayListCommand = new RelayCommand(async () =>
             {
-                string name = Interaction.InputBox(
-                                "請輸入播放清單名稱：",
-                                "新增播放清單",
-                                ""
-                            );
-                if (!string.IsNullOrWhiteSpace(name))
+                if (!string.IsNullOrWhiteSpace(PlaylistName))
                 {
-                    await presenter.AddNewPlayList(name.Trim());
+                    await presenter.AddNewPlayList(PlaylistName.Trim(), IsPublic);
                 }
             });
             ViewModel.UserChanged += OnUserChanged;
@@ -118,12 +115,12 @@ namespace YoutubeApp.Components.PlayListControl
 
         public void AddPlayListResponse()
         {
-            MessageBox.Show("已成功加入播放清單！");
+            //MessageBox.Show("已成功加入播放清單！");
         }
 
         public void RemovePlayListResponse()
         {
-            MessageBox.Show("已成功移除影片！");
+            //MessageBox.Show("已成功移除影片！");
         }
     }
 

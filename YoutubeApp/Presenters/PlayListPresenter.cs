@@ -35,8 +35,10 @@ namespace YoutubeApp.Presenters
             view.RemovePlayListResponse();
         }
 
-        public async Task AddNewPlayList(string playListName)
+        public async Task AddNewPlayList(string playListName, bool isPublic)
         {
+            string status = isPublic ? "public" : "privacy";
+            var result = await context.playList.AddPlayListAsync(playListName, status);
 
         }
 
