@@ -26,7 +26,7 @@ namespace YoutubeApp.Components.PlayListControl
         public ICommand RemoveVideoCommand { get; set; }
         public ICommand AddNewPlayListCommand { get; set; }
         public string PlaylistName { get; set; }
-        public bool IsPublic { get; set; }
+        public bool IsPublic { get; set; } = true;
         private string videoId;
         public string VideoId
         {
@@ -121,6 +121,11 @@ namespace YoutubeApp.Components.PlayListControl
         public void RemovePlayListResponse()
         {
             //MessageBox.Show("已成功移除影片！");
+        }
+
+        public void AddNewPlayListResponse(string newPlayListName)
+        {
+            MessageBox.Show($"已成功新增播放清單 「{newPlayListName}」。");
         }
     }
 

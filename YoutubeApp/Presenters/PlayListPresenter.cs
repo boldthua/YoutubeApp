@@ -37,8 +37,13 @@ namespace YoutubeApp.Presenters
 
         public async Task AddNewPlayList(string playListName, bool isPublic)
         {
-            string status = isPublic ? "public" : "privacy";
+            string status = isPublic ? "public" : "private";
             var result = await context.playList.AddPlayListAsync(playListName, status);
+            var playLists =
+                await context.playList.GetMyPlayListsWithVideosAsync();
+
+            await RefreshMyAccountInfo();
+            view.AddNewPlayListResponse(playListName);
 
         }
 

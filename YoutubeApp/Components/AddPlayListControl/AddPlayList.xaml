@@ -2,6 +2,7 @@
     x:Class="YoutubeApp.Components.AddPlayListControl.AddPlayList"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:c="clr-namespace:NKristek.Wpf.Converters;assembly=NKristek.Wpf.Converters"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:local="clr-namespace:YoutubeApp.Components.AddPlayListControl"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -55,23 +56,19 @@
             <StackPanel Orientation="Horizontal">
 
                 <RadioButton
-                    x:Name="PrivateRadioButton"
                     Margin="0,0,30,0"
                     Content="私人"
                     FontSize="14"
                     Foreground="White"
                     GroupName="PlaylistPrivacy"
-                    IsChecked="{Binding IsPublic}"
-                    />
+                    IsChecked="{Binding IsPublic, Converter={c:BoolToInverseBoolConverter}}" />
 
                 <RadioButton
-                    x:Name="PublicRadioButton"
                     Content="公開"
                     FontSize="14"
                     Foreground="White"
-                    GroupName="PlaylistPrivacy" 
-                    IsChecked="{Binding IsPublic}"/>
-
+                    GroupName="PlaylistPrivacy"
+                    IsChecked="{Binding IsPublic}" />
 
             </StackPanel>
         </StackPanel>
@@ -88,6 +85,7 @@
                 Width="80"
                 Height="35"
                 Margin="0,0,10,0"
+                Click="CancelButton_Click"
                 Content="取消" />
 
             <Button

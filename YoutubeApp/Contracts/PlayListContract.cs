@@ -17,6 +17,8 @@ namespace YoutubeApp.Contracts
             void AddPlayListResponse();
 
             void RemovePlayListResponse();
+
+            void AddNewPlayListResponse(string newPlayListName);
         }
 
         public interface IPlayListPresenter
