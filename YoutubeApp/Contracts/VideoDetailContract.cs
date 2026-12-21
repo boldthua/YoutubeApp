@@ -20,6 +20,9 @@ namespace YoutubeApp.Contracts
             Task GetVideoInfo(string videoId);
             Task GetChannelInfo(string channelIds);
             Task GetPlayListInfo(string playListIds);
+            Task LikeVideo(string videoId);
+            Task HateVideo(string videoId);
+            Task CancelVideoRating(string videoId);
         }
     }
 }

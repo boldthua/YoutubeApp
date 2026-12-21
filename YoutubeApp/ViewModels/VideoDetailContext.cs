@@ -23,9 +23,24 @@ namespace YoutubeApp.ViewModels
         IVideoDetailPresenter presenter { get; set; }
         public string VideoId { get; set; }
         public YouTubeVideoViewModel videoViewModel { get; set; }
+        public ICommand LikeCommand { get; set; }
+        public ICommand DisLikeCommand { get; set; }
+        public ICommand CancelRatingCommand { get; set; }
         public VideoDetailContext(INavigationService service)
         {
             presenter = new VideoDetailPresenter(this);
+            LikeCommand = new RelayCommand(()=>
+            {
+                presenter.LikeVideo(VideoId);
+            });
+            DisLikeCommand = new RelayCommand(() =>
+            {
+                presenter.HateVideo(VideoId);
+            });
+            CancelRatingCommand = new RelayCommand(() =>
+            {
+                presenter.CancelVideoRating(VideoId);
+            });
         }
 
 

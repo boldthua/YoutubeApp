@@ -62,5 +62,23 @@ namespace YoutubeApp.Presenters
 
             view.VideoInfoResponse(videoViewModel);
         }
+
+        public async Task HateVideo(string videoId)
+        {
+            context.video.VideoRatingAsync(videoId, "dislike");
+            await GetVideoInfo(videoId);
+        }
+
+        public async Task LikeVideo(string videoId)
+        {
+            context.video.VideoRatingAsync(videoId, "like");
+            await GetVideoInfo(videoId);
+        }
+
+        public async Task CancelVideoRating(string videoId)
+        {
+            context.video.VideoRatingAsync(videoId, "none");
+            await GetVideoInfo(videoId);
+        }
     }
 }
