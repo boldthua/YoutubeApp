@@ -60,24 +60,32 @@ namespace YoutubeApp.Presenters
                 SubscriberCountText = channel?.statistics?.subscriberCount ?? "0"
             };
 
-            view.VideoInfoResponse(videoViewModel);
+            string status = await context.video.GetVideoRating(videoId);
+
+            view.VideoInfoResponse(videoViewModel, status);
         }
 
         public async Task HateVideo(string videoId)
         {
-            context.video.VideoRatingAsync(videoId, "dislike");
+            await context.video.VideoRatingAsync(videoId, "dislike");
+
             await GetVideoInfo(videoId);
         }
 
         public async Task LikeVideo(string videoId)
         {
-            context.video.VideoRatingAsync(videoId, "like");
-            await GetVideoInfo(videoId);
+            await context.video.VideoRatingAsync(videoId, "like");
+
+
+            string status = await context.video.GetVideoRating(videoId);
+
+            view.VideoRatingResponse(status);
         }
 
         public async Task CancelVideoRating(string videoId)
         {
-            context.video.VideoRatingAsync(videoId, "none");
+            await context.video.VideoRatingAsync(videoId, "none");
+
             await GetVideoInfo(videoId);
         }
     }

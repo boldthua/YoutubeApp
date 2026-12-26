@@ -11,7 +11,8 @@ namespace YoutubeApp.Contracts
     {
         public interface IVideoDetailView
         {
-            void VideoInfoResponse(YouTubeVideoViewModel videoViewModel);
+            void VideoInfoResponse(YouTubeVideoViewModel videoViewModel, string status);
+            void VideoRatingResponse(string status);
 
         }
 

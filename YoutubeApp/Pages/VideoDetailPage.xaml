@@ -169,32 +169,151 @@
 
                             <StackPanel Orientation="Horizontal">
 
-                                <Button Command="{Binding LikeCommand}">
-                                    <TextBlock
-                                        Padding="12,9"
-                                        Background="LightGray"
-                                        Cursor="Hand"
-                                        Foreground="Black">
-                                        <Run Text="👍" />
-                                        <Run Text="{Binding videoViewModel.LikeCount}" />
-                                    </TextBlock>
+                                <!-- 按讚按鈕 -->
+                                <Button
+                                    Padding="12,9"
+                                    Background="LightGray"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Foreground="Black">
+
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+
+                                            <!-- 預設執行按讚 -->
+                                            <Setter Property="Command" Value="{Binding LikeCommand}" />
+
+                                            <Style.Triggers>
+                                                <!-- 已按讚時，改為取消評分 -->
+                                                <DataTrigger Binding="{Binding IsLiked}" Value="True">
+                                                    <Setter Property="Command" Value="{Binding CancelRatingCommand}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+
+                                        </Style>
+                                    </Button.Style>
+
+                                    <StackPanel Orientation="Horizontal">
+
+                                        <!-- 朝上的大拇指 -->
+                                        <Path
+                                            Width="20"
+                                            Height="20"
+                                            VerticalAlignment="Center"
+                                            Data="M2,10 L5,10 L5,21 L2,21 Z
+                                                  M8,10 L12,5 L12,2
+                                                  C15,2 16,4 15,7
+                                                  L14,10 L20,10
+                                                  C22,10 22,12 21,14
+                                                  L19,20
+                                                  C19,21 18,21 17,21
+                                                  L8,21 Z"
+                                            Stretch="Uniform"
+                                            Stroke="Black"
+                                            StrokeLineJoin="Round"
+                                            StrokeThickness="1.5">
+
+                                            <Path.Style>
+                                                <Style TargetType="Path">
+
+                                                    <!-- 預設空心 -->
+                                                    <Setter Property="Fill" Value="Transparent" />
+
+                                                    <Style.Triggers>
+                                                        <!-- 已按讚時實心 -->
+                                                        <DataTrigger Binding="{Binding IsLiked}" Value="True">
+                                                            <Setter Property="Fill" Value="Black" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+
+                                                </Style>
+                                            </Path.Style>
+
+                                        </Path>
+
+                                        <!-- 按讚數量 -->
+                                        <TextBlock
+                                            Margin="8,0,0,0"
+                                            VerticalAlignment="Center"
+                                            Text="{Binding VideoLikeCount}" />
+
+                                    </StackPanel>
+
                                 </Button>
 
-
-
+                                <!-- 中間分隔線 -->
                                 <Border
                                     Width="1"
                                     Margin="0,5"
                                     Background="#555555" />
 
+                                <!-- 倒讚按鈕 -->
                                 <Button
                                     Padding="12,9"
                                     Background="LightGray"
                                     BorderThickness="0"
-                                    Command="{Binding DisLikeCommand}"
-                                    Content="👎"
                                     Cursor="Hand"
-                                    Foreground="Black" />
+                                    Foreground="Black">
+
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+
+                                            <!-- 預設執行倒讚 -->
+                                            <Setter Property="Command" Value="{Binding DisLikeCommand}" />
+
+                                            <Style.Triggers>
+                                                <!-- 已倒讚時，改為取消評分 -->
+                                                <DataTrigger Binding="{Binding IsLiked}" Value="False">
+                                                    <Setter Property="Command" Value="{Binding CancelRatingCommand}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+
+                                        </Style>
+                                    </Button.Style>
+
+                                    <!-- 朝下的大拇指 -->
+                                    <Path
+                                        Width="20"
+                                        Height="20"
+                                        VerticalAlignment="Center"
+                                        Data="M2,10 L5,10 L5,21 L2,21 Z
+                                              M8,10 L12,5 L12,2
+                                              C15,2 16,4 15,7
+                                              L14,10 L20,10
+                                              C22,10 22,12 21,14
+                                              L19,20
+                                              C19,21 18,21 17,21
+                                              L8,21 Z"
+                                        RenderTransformOrigin="0.5,0.5"
+                                        Stretch="Uniform"
+                                        Stroke="Black"
+                                        StrokeLineJoin="Round"
+                                        StrokeThickness="1.5">
+
+                                        <!-- 旋轉180度 -->
+                                        <Path.RenderTransform>
+                                            <RotateTransform Angle="180" />
+                                        </Path.RenderTransform>
+
+                                        <Path.Style>
+                                            <Style TargetType="Path">
+
+                                                <!-- 預設空心 -->
+                                                <Setter Property="Fill" Value="Transparent" />
+
+                                                <Style.Triggers>
+                                                    <!-- 已倒讚時實心 -->
+                                                    <DataTrigger Binding="{Binding IsLiked}" Value="False">
+                                                        <Setter Property="Fill" Value="Black" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+
+                                            </Style>
+                                        </Path.Style>
+
+                                    </Path>
+
+                                </Button>
 
                             </StackPanel>
                         </Border>

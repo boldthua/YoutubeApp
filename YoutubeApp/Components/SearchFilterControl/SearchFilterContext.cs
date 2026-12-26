@@ -81,7 +81,7 @@ namespace YoutubeApp.Components.SearchFilterControl
             }
         }
 
-        public async void GatherOptionsAndSearch()
+        public void GatherOptionsAndSearch()
         {
             Dictionary<string, string> parm = new Dictionary<string, string>() {
                 {"type", searchFilter.Type.FirstOrDefault(x => x.IsChecked)?.EngText ?? null},
